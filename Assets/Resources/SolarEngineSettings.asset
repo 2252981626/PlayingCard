@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9870689280f3945929579577b1a89b51, type: 3}
   m_Name: SolarEngineSettings
   m_EditorClassIdentifier: 
-  _OptionalFeatures: 1
+  _OptionalFeatures: 0
   _China: 0
   _Oversea: 1
   _All: 1
