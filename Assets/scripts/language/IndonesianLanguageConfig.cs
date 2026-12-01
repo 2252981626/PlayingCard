@@ -8,6 +8,6 @@ public static class IndonesianLanguageConfig
 {
     public static Dictionary<string, string> currentTexts = new Dictionary<string, string>()
     {
-        
+        {"OnlyClaimOnce", "Klaim sekali saja"},
     };
 }

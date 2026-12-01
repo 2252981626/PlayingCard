@@ -18,6 +18,7 @@ public static class EnglishLanguageConfig
         {"FREE", "FREE"},
         {"OK", "OK"},
         {"OnlyClaim", "Only Claim"},
+        {"OnlyClaimOnce", "only claim once"},
         {"PrivacyPolicy", "Privacy Policy"},
         {"TermsofService", "Terms of Service"},
         //ÍøÂç

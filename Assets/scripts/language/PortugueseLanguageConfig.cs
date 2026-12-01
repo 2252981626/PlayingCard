@@ -21,6 +21,7 @@ public static class PortugueseLanguageConfig
         {"FREE", "Grátis"},
         {"OK", "OK"},
         {"OnlyClaim", "Só Resgatar"},
+        {"OnlyClaimOnce", "Resgatar só uma vez"},
         {"PrivacyPolicy", "Política de Privacidade"},
         {"TermsofService", "Termos de Serviço"},
         //网络

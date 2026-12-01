@@ -82,14 +82,6 @@ public class DailySignInPanel : UIBase
         dailySignInCells[curDayIndex].IsToday(true);
 
     }
-    public override void Hide()
-    {
-        callback = () =>
-        {
-            UIManager.Instance.GetUI<LobbyScenePanel>().lobbyLevelPanel.EnterGame();
-        };
-        base.Hide();
-    }
   
 
 

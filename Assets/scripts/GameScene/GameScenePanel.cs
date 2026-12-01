@@ -384,7 +384,7 @@ public class GameScenePanel : UIBase
 
     private void GuideTxBtn()
     {
-        if (GameManager.Instance.gameType == GameType.MainGame && LevelId == 5)
+        if (GameManager.Instance.gameType == GameType.MainGame && LevelId == 3)
         {
             if (TxElementMananger.Instance != null)
             {

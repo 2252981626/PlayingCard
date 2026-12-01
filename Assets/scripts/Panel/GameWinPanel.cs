@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class GameWinPanel : UIBase
 {
+    private const float RewardMultiplier = 10f;
+
     public Text moveText;
     public Text addmoveText;
 
@@ -161,17 +163,21 @@ public class GameWinPanel : UIBase
             }
             
         }
-        //Ã·«∞X 10
-        if (!canPlayAds)
+        itemBase = GameManager.Instance.CreatItems(itemDatas, itemRoot);
+        foreach (var item in itemBase)
         {
-            foreach (var dataconfig in itemDatas)
+            if (item.itemType != ItemType.GoldDui && item.itemType != ItemType.DiamondDui)
             {
-                dataconfig.count = dataconfig.count * 10f;
-                dataconfig.count = System.MathF.Round(dataconfig.count, 2);
+                continue;
+            }
+
+            float displayCount = System.MathF.Round(item.count * RewardMultiplier, 2);
+            item.SetDisplayCount(displayCount);
+            if (!canPlayAds)
+            {
+                item.count = displayCount;
             }
         }
-
-        itemBase = GameManager.Instance.CreatItems(itemDatas, itemRoot);
 
         rewardAdButton.Init(AdsCallback, page_id, true);
 
@@ -213,7 +219,7 @@ public class GameWinPanel : UIBase
                 playerInfoUI.DiamondCanvasTop();
             }
 
-            item.count = item.count * 10;
+            item.count *= RewardMultiplier;
             item.GetItemReward();
             item.PlayItemAnim();
         }

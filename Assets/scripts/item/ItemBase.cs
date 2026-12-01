@@ -51,17 +51,7 @@ public class ItemBase : MonoBehaviour
         icon.SetNativeSize();
         icon.transform.localScale = Vector3.one * iconScales[(int)itemType];
 
-        string unit = "";
-        if(itemType == ItemType.Hint || itemType == ItemType.Exchange || itemType == ItemType.Extract || itemType == ItemType.Return)
-        {
-            unit = "x";
-        }
-        else if (itemType == ItemType.Gold || itemType == ItemType.GoldDui)
-        {
-            unit = LanguageManager.Instance.GetText_Encrypt("Special_Diamond__unit");
-        }
-
-        cntText.text = unit + count.ToString();
+        SetDisplayCount(count);
 
         if(itemType == ItemType.Gold)
         {
@@ -75,6 +65,21 @@ public class ItemBase : MonoBehaviour
                 icon.transform.localScale = Vector3.one * 0.5f;
             }
         }
+    }
+
+    public void SetDisplayCount(float displayCount)
+    {
+        string unit = "";
+        if(itemType == ItemType.Hint || itemType == ItemType.Exchange || itemType == ItemType.Extract || itemType == ItemType.Return)
+        {
+            unit = "x";
+        }
+        else if (itemType == ItemType.Gold || itemType == ItemType.GoldDui)
+        {
+            unit = LanguageManager.Instance.GetText_Encrypt("Special_Diamond__unit");
+        }
+
+        cntText.text = unit + displayCount.ToString();
     }
 
     public  void GetItemReward()

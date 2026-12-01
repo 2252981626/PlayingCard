@@ -53,11 +53,15 @@ public class GameManager : MonoBehaviour
         string firstGame = PlayerPrefs.GetString("Guide_firstGame", "");
         if (string.IsNullOrEmpty(firstGame))
         {
-            UIManager.Instance.OpenUI<DailySignInPanel>();
+            DailySignIn.OpenPanelBeforeEnteringGame();
             DOTween.Sequence().AppendInterval(0.5f).AppendCallback(() =>
             {
                 UIManager.Instance.OpenUI<GuidePanel_firstGame>();
             });
+        }
+        else
+        {
+            DailySignIn.OpenOnDailyLogin();
         }
         if(appATTtype == 1)
         {

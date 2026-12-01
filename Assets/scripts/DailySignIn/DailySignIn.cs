@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,8 +16,35 @@ public class DailySignIn : MonoBehaviour
         clickBtn.onClick.AddListener(() =>
         {
             AudioManager.Instance.PlayBtnMusic();
-            UIManager.Instance.OpenUI<DailySignInPanel>();
+            OpenPanelBeforeEnteringGame();
         });
+    }
+
+    public static void OpenPanelBeforeEnteringGame()
+    {
+        UIManager.Instance.OpenUI<DailySignInPanel>(_callback: () =>
+        {
+            UIManager.Instance.GetUI<LobbyScenePanel>().lobbyLevelPanel.EnterGame();
+        });
+    }
+
+    public static void OpenOnDailyLogin()
+    {
+        const string lastAutoOpenDateKey = "SignIn_LastAutoOpenDate";
+        string today = GameManager.Instance.GetNowTime().ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+        if (PlayerPrefs.GetString(lastAutoOpenDateKey, "") == today || CheckSignIn())
+        {
+            return;
+        }
+
+        UIManager.Instance.OpenUI<DailySignInPanel>();
+        if (UIManager.Instance.GetUI<DailySignInPanel>(logIfMissing: false) == null)
+        {
+            return;
+        }
+
+        PlayerPrefs.SetString(lastAutoOpenDateKey, today);
+        PlayerPrefs.Save();
     }
 
     public void RefreshUI()
@@ -34,39 +62,21 @@ public class DailySignIn : MonoBehaviour
 
     public static bool CheckSignIn()
     {
-        currentDay = PlayerPrefs.GetInt("SignIn_CurrentDay", 0);
+        currentDay = Mathf.Clamp(PlayerPrefs.GetInt("SignIn_CurrentDay", 0), 0, 7);
 
-        string lastDateStr = PlayerPrefs.GetString("SignIn_LastDate", "");
-        if (string.IsNullOrEmpty(lastDateStr))
+        string lastDate = PlayerPrefs.GetString("SignIn_LastDate", "");
+        long todayStart = GameManager.DateTimeToTimeStamp(GameManager.Instance.GetNowTime().Date);
+        if (currentDay > 0 && long.TryParse(lastDate, out long lastSignInTime) && lastSignInTime >= todayStart)
         {
-            return false;
+            return true;
         }
 
-        DateTime currentDate = GameManager.Instance.GetNowTime();
-        DateTime lastSignDate = GameManager.TimeStampToDateTime(long.Parse(lastDateStr));
-        //Áè³¿ÅÐ¶Ï
-        DateTime todayMidnight = new DateTime(
-            currentDate.Year,
-            currentDate.Month,
-            currentDate.Day,
-            0, 0, 0
-        );
-
-        DateTime lastSignMidnight = new DateTime(
-            lastSignDate.Year,
-            lastSignDate.Month,
-            lastSignDate.Day,
-            0, 0, 0
-        );
-
-        TimeSpan timeDiff = todayMidnight - lastSignMidnight;
-        if (timeDiff.TotalDays >= 1)
+        if (currentDay == 7)
         {
-            currentDay = currentDay >= 7 ? 0 : currentDay;
-            return false;
+            currentDay = 0;
         }
 
-        return true;
+        return false;
     }
 
 
